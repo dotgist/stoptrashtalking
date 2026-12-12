@@ -6,7 +6,7 @@ import { SiteFooter } from "./site-footer";
 import { ScrollProgress } from "./scroll-progress";
 import { MotionController } from "./motion-controller";
 
-const themeScript = `(function(){var root=document.documentElement;try{var saved=localStorage.getItem("stt-theme");if(saved!=="light"&&saved!=="dark"){saved=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}root.dataset.theme=saved;}catch(e){root.dataset.theme="light";}root.classList.add("js");})();`;
+const themeScript = `(function(){document.documentElement.classList.add("js");})();`;
 
 interface SiteFrameProps {
   locale: Locale;
@@ -17,7 +17,7 @@ export function SiteFrame({ locale, children }: SiteFrameProps) {
   const dict = getDictionary(locale);
 
   return (
-    <html lang={locale} dir={getDir(locale)} suppressHydrationWarning>
+    <html lang={locale} dir={getDir(locale)} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -34,8 +34,6 @@ export function SiteFrame({ locale, children }: SiteFrameProps) {
             menu: dict.common.menu,
             close: dict.common.close,
             language: dict.common.language,
-            themeToLight: dict.common.themeToLight,
-            themeToDark: dict.common.themeToDark,
           }}
         />
         <main id="main" className="site-main">

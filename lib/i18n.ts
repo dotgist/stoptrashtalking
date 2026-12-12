@@ -23,7 +23,7 @@ export const siteUrl = "https://stoptrashtalking.org";
 export const defaultLocale: Locale = "en";
 export const githubUrl = "https://github.com/dotgist/stoptrashtalking";
 export const githubProfileUrl = "https://github.com/dotgist";
-export const ogImageUrl = `${siteUrl}/og-image.png`;
+export const ogImageUrl = `${siteUrl}/logo-512.png`;
 
 const ogLocales: Record<Locale, string> = {
   en: "en_US",
@@ -47,12 +47,9 @@ export function getHomePath(locale: Locale): string {
   return locale === defaultLocale ? "/" : `/${locale}/`;
 }
 
-export function getServerPath(locale: Locale): string {
-  return locale === defaultLocale ? "/server/" : `/${locale}/server/`;
-}
-
 export function getPagePath(locale: Locale, page: PageKind): string {
-  return page === "home" ? getHomePath(locale) : getServerPath(locale);
+  void page;
+  return getHomePath(locale);
 }
 
 export function getDir(locale: Locale): "ltr" | "rtl" {
@@ -74,11 +71,8 @@ export function languageAlternates(page: PageKind): Record<string, string> {
 
 export function buildMetadata(locale: Locale, page: PageKind): Metadata {
   const dict = getDictionary(locale);
-  const isHome = page === "home";
-  const title = isHome ? dict.meta.homeTitle : dict.meta.serverTitle;
-  const description = isHome
-    ? dict.meta.homeDescription
-    : dict.meta.serverDescription;
+  const title = dict.meta.homeTitle;
+  const description = dict.meta.homeDescription;
   const path = getPagePath(locale, page);
 
   return {
@@ -153,7 +147,7 @@ export function buildMetadata(locale: Locale, page: PageKind): Metadata {
       shortcut: ["/logo-32.png"],
     },
     other: {
-      "color-scheme": "light dark",
+      "color-scheme": "dark",
     },
   };
 }

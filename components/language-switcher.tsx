@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { locales, localeNames, localeShortNames, type Locale } from "@/lib/types";
-import { getHomePath, getServerPath } from "@/lib/i18n";
+import { getHomePath } from "@/lib/i18n";
 import { Check, ChevronDown, Globe } from "./icons";
 
 interface LanguageSwitcherProps {
@@ -21,8 +21,6 @@ export function LanguageSwitcher({
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-
-  const isServerPage = /\/server\/?$/.test(pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -58,7 +56,11 @@ export function LanguageSwitcher({
         className="icon-btn lang-trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={label}
+        aria-label={
+          variant === "inline"
+            ? `${localeNames[locale]}: ${label}`
+            : `${localeShortNames[locale]}: ${label}`
+        }
         title={label}
         onClick={() => setOpen((value) => !value)}
       >
@@ -84,9 +86,7 @@ export function LanguageSwitcher({
         aria-hidden={!open}
       >
         {locales.map((item) => {
-          const href = isServerPage
-            ? getServerPath(item)
-            : getHomePath(item);
+          const href = getHomePath(item);
           const selected = item === locale;
           return (
             <a

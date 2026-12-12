@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
-  for (const page of ["home", "server"] as const) {
+  for (const page of ["home"] as const) {
     for (const locale of locales) {
       const path = getPagePath(locale, page);
       const languages = Object.fromEntries(

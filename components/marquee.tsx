@@ -26,10 +26,13 @@ function TickerGroup({
 
 export function Ticker({ label, words }: TickerProps) {
   return (
-    <section className="ticker" aria-label={label}>
-      <div className="ticker-marquee">
+    <section className="ticker">
+      <p className="sr-only">
+        {label} {words.join(", ")}
+      </p>
+      <div className="ticker-marquee" aria-hidden="true">
         <div className="ticker-track">
-          <TickerGroup words={words} />
+          <TickerGroup words={words} hidden />
           <TickerGroup words={words} hidden />
         </div>
       </div>

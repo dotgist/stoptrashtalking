@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { Dictionary, Locale } from "@/lib/types";
 import { localeNames, locales } from "@/lib/types";
-import { getHomePath, getServerPath, githubProfileUrl, githubUrl } from "@/lib/i18n";
+import { getHomePath, githubProfileUrl, githubUrl } from "@/lib/i18n";
 import { ArrowUp, ArrowUpRight, Github } from "./icons";
 import { Wordmark } from "./wordmark";
 
@@ -32,8 +32,6 @@ function MadeByLine({ template }: { template: string }) {
 }
 
 export function SiteFooter({ locale, common, footer }: SiteFooterProps) {
-  const pathname = usePathname() ?? "/";
-  const isServerPage = /\/server\/?$/.test(pathname);
   const homePath = getHomePath(locale);
 
   return (
@@ -94,9 +92,7 @@ export function SiteFooter({ locale, common, footer }: SiteFooterProps) {
             <span className="footer-label">{common.availableIn}</span>
             <div className="footer-lang-list">
               {locales.map((item) => {
-                const href = isServerPage
-                  ? getServerPath(item)
-                  : getHomePath(item);
+                const href = getHomePath(item);
                 return (
                   <a
                     key={item}
